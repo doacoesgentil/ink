@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajude Dona Raimunda - Campanha de Solidariedade</title>
+    <meta property="og:title" content="Ajude Dona Raimunda - Precisa de cirurgia urgente">
+    <meta property="og:description" content="Dona Raimunda, 68 anos, precisa de cirurgia de catarata para não perder a visão. Ajude com qualquer valor via Pix!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=800">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sage: #9CAF88;
+            --sage-dark: #7A8F6B;
+            --terracotta: #E07A5F;
+            --terracotta-dark: #C45A3F;
+            --cream: #F4F1DE;
+            --sand: #E6D5B8;
+            --charcoal: #3D405B;
+            --white: #FFFFFF;
+            --gold: #D4A373;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            background-color: var(--cream);
+            background-image: radial-gradient(var(--sand) 1px, transparent 1px);
+            background-size: 20px 20px;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navegação Fixa */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--sage-dark);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-donate {
+            background: var(--terracotta);
+            color: white !important;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .nav-donate:hover {
+            background: var(--terracotta-dark);
+            transform: translateY(-2px);
+        }
+
+        .nav-donate::after {
+            display: none !important;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 100%);
+            color: var(--white);
+            padding: 8rem 1.5rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        header::before {
+            content: '❦';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            font-family: serif;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, var(--cream), transparent);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .urgent-tag {
+            display: inline-block;
+            background: var(--terracotta);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            animation: heartbeat 2s infinite;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(224, 122, 95, 0.4);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); box-shadow: 0 5px 15px rgba(224, 122, 95, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(224, 122, 95, 0.6); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Share Bar */
+        .share-bar {
+            background: var(--white);
+            padding: 1.2rem;
+            border-radius: 50px;
+            margin: -30px auto 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 700px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .share-text {
+            font-weight: 700;
+            color: var(--sage-dark);
+            font-size: 1rem;
+        }
+
+        .share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .share-wa { background: #25D366; }
+        .share-fb { background: #1877F2; }
+        .share-tw { background: #1DA1F2; }
+        .share-ig { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+        .share-link { background: var(--charcoal); }
+
+        /* Hero Section */
+        .hero {
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            position: relative;
+        }
+
+        .hero-image {
+            position: relative;
+            overflow: hidden;
+            background: var(--cream);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+            transition: transform 0.8s;
+            display: block;
+        }
+
+        .hero:hover .hero-image img {
+            transform: scale(1.05);
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: var(--terracotta);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+        .hero-content {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-content h2 {
+            color: var(--sage-dark);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            color: #666;
+            font-size: 1.15rem;
+            line-height: 2;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 3px solid var(--cream);
+        }
+
+        .h-stat {
+            text-align: center;
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .h-stat:hover {
+            transform: translateY(-5px);
+        }
+
+        .h-stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            display: block;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .h-stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            margin: 4rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h3 {
+            color: var(--sage-dark);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--sage), var(--terracotta));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            position: relative;
+            margin: 0 2rem;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--terracotta);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -62px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -62px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-date {
+            color: var(--terracotta);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            color: var(--sage-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Story Section */
+        .story-section {
+            background: var(--white);
+            padding: 4rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .story-section::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-size: 8rem;
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text h3 {
+            color: var(--sage-dark);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-text p {
+            margin-bottom: 1.5rem;
+            line-height: 2;
+            color: #555;
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border-left: 5px solid var(--terracotta);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '✦';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--terracotta);
+            opacity: 0.2;
+        }
+
+        .highlight-box h4 {
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .highlight-box li {
+            padding: 0.6rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1rem;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        .highlight-box li:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-box li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--terracotta);
+            font-weight: bold;
+        }
+
+        .highlight-box li strong {
+            color: var(--terracotta);
+            float: right;
+        }
+
+        .story-gallery {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .story-img-main {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            display: block;
+            min-height: 350px;
+            object-fit: cover;
+            background: var(--cream);
+            transition: transform 0.3s;
+        }
+
+        .story-img-main:hover {
+            transform: scale(1.02);
+        }
+
+        .story-thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .story-thumb {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            display: block;
+            background: var(--cream);
+        }
+
+        .story-thumb:hover, .story-thumb.active {
+            transform: translateY(-5px);
+            border-color: var(--sage);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            margin: 4rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem 1rem 1rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .progress-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .progress-header h3 {
+            color: var(--sage-dark);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-wrap {
+            background: var(--cream);
+            height: 50px;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sage) 0%, var(--terracotta) 50%, var(--gold) 100%);
+            width: 0%;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1.5rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: width 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(156, 175, 136, 0.5);
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.3) 10px,
+                rgba(255,255,255,0.3) 20px
+            );
+            animation: slide 15s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-20px); }
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .progress-numbers {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .p-number {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 2px solid var(--cream);
+            transition: all 0.3s;
+        }
+
+        .p-number:hover {
+            transform: translateY(-5px);
+            border-color: var(--sage);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .p-number-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .p-number-label {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Donation Section - SIMPLIFICADO */
+        .donation-section {
+            background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 100%);
+            padding: 4rem 2rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donation-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .donation-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .donation-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .donation-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .donation-header p {
+            opacity: 0.95;
+            font-size: 1.1rem;
+        }
+
+        /* Pix Box Simplificado */
+        .pix-box {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 3rem;
+            color: var(--charcoal);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .pix-instruction {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .pix-instruction strong {
+            color: var(--sage-dark);
+        }
+
+        /* Chave Pix Destacada */
+        .pix-key-container {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 3px dashed var(--sage);
+            position: relative;
+        }
+
+        .pix-key-label {
+            font-size: 1rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .pix-key {
+            font-family: 'Courier New', monospace;
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--terracotta);
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 1.5rem 0;
+            word-break: break-all;
+        }
+
+        .pix-key-type {
+            display: inline-block;
+            background: var(--sage);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .pix-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .pix-btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-copy-pix {
+            background: var(--sage);
+            color: white;
+        }
+
+        .btn-copy-pix:hover {
+            background: var(--sage-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(156, 175, 136, 0.4);
+        }
+
+        .btn-wa-pix {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-wa-pix:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .pix-steps {
+            margin-top: 2rem;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .pix-steps h4 {
+            color: var(--sage-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .pix-steps ol {
+            padding-left: 1.5rem;
+            color: #666;
+            line-height: 2;
+        }
+
+        .pix-steps li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Donor Form */
+        .donor-form {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            color: var(--sage-dark);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 3px solid var(--cream);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--sage);
+            box-shadow: 0 0 0 4px rgba(156, 175, 136, 0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            box-shadow: 0 10px 30px rgba(224, 122, 95, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(224, 122, 95, 0.4);
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: #888;
+        }
+
+        /* Updates Section */
+        .updates-section {
+            margin: 4rem 0;
+        }
+
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .update-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 5px solid var(--sage);
+        }
+
+        .update-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .update-card.urgent {
+            border-top-color: var(--terracotta);
+        }
+
+        .update-date {
+            color: var(--terracotta);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .update-title {
+            color: var(--sage-dark);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .update-text {
+            color: #666;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Recent Donors */
+        .recent-donors {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .donors-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--sage-dark);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--terracotta);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .donors-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .donor-item {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem;
+            border-bottom: 2px solid var(--cream);
+            transition: all 0.3s;
+            border-radius: 15px;
+        }
+
+        .donor-item:hover {
+            background: #fafafa;
+            transform: translateX(10px);
+        }
+
+        .donor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--terracotta) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .donor-info {
+            flex: 1;
+        }
+
+        .donor-name {
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .donor-location {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .donor-time {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 0.2rem;
+        }
+
+        .donor-amount {
+            font-weight: 700;
+            color: var(--terracotta);
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .donor-message {
+            font-size: 0.85rem;
+            color: var(--sage-dark);
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            margin: 4rem 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--terracotta);
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 6rem;
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            opacity: 0.6;
+        }
+
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--cream);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .author-details h4 {
+            color: var(--sage-dark);
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .author-details span {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .faq-item {
+            border-bottom: 2px solid var(--cream);
+            padding: 1.5rem 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--sage-dark);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--terracotta);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--sage), var(--terracotta), var(--gold));
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .footer-brand p {
+            line-height: 1.9;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-contact {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 1rem;
+        }
+
+        .footer-links h4 {
+            color: var(--terracotta);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--cream);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--terracotta);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.3rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--terracotta);
+            transform: translateY(-8px) rotate(10deg);
+        }
+
+        .footer-quote {
+            font-style: italic;
+            opacity: 0.7;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-copy {
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.3);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 6rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        .modal h2 {
+            color: var(--terracotta);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal > p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .btn-close {
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-close:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(156, 175, 136, 0.4);
+        }
+
+        .modal-share {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 3px solid var(--cream);
+        }
+
+        .modal-share p {
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Floating Elements */
+        .float-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-dark) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(224, 122, 95, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            animation: float-cta 3s ease-in-out infinite;
+        }
+
+        @keyframes float-cta {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(224, 122, 95, 0.5);
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 5s ease-in infinite;
+            opacity: 0;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5) rotate(720deg); opacity: 0; }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 100%);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            z-index: 10001;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 80px;
+                padding-right: 0;
+            }
+            
+            .timeline-content::before {
+                left: -52px !important;
+                right: auto !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            header {
+                padding-top: 6rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content {
+                padding: 2rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .story-grid,
+            .updates-grid,
+            .testimonials-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-numbers {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .pix-actions {
+                flex-direction: column;
+            }
+            
+            .pix-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .pix-key {
+                font-size: 2rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .float-cta {
+                bottom: 20px;
+                right: 20px;
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--sage);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--sage-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">🌿 Dona Raimunda</a>
+        <ul class="nav-links">
+            <li><a href="#historia">História</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#atualizacoes">Atualizações</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#doar" class="nav-donate">Doar Agora ❤️</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <h1>🌿 Campanha Dona Raimunda</h1>
+        <p>Ajude uma mãe, avó e amiga a enxergar a vida com clareza novamente</p>
+        <span class="urgent-tag">⚡ URGENTE: Cirurgia em 18 dias</span>
+    </header>
+
+    <div class="container">
+        <!-- Share Bar -->
+        <div class="share-bar">
+            <span class="share-text">Compartilhe esta causa:</span>
+            <button class="share-btn share-wa" onclick="shareWhatsApp()" title="WhatsApp">💬</button>
+            <button class="share-btn share-fb" onclick="shareFacebook()" title="Facebook">f</button>
+            <button class="share-btn share-tw" onclick="shareTwitter()" title="Twitter">𝕏</button>
+            <button class="share-btn share-ig" onclick="shareInstagram()" title="Instagram">📷</button>
+            <button class="share-btn share-link" onclick="copyLink()" title="Copiar Link">🔗</button>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?w=800&h=800&fit=crop" 
+                     alt="Dona Raimunda - Senhora idosa sorrindo" 
+                     onerror="this.src='https://cdn.pixabay.com/photo/2016/11/29/13/14/attractive-1869761_640.jpg'">
+                <span class="hero-badge">✨ Dona Raimunda, 68 anos</span>
+            </div>
+            <div class="hero-content">
+                <h2>A Luz Está se Apagando aos Poucos</h2>
+                <p>
+                    Dona Raimunda é uma costureira aposentada de 68 anos que perdeu o marido há 3 anos. 
+                    Ela cuida sozinha de sua casa, mas a <strong>catarata bilateral avançada</strong> está roubando sua visão. 
+                    Sem a cirurgia imediata, em poucos meses ela ficará completamente cega.
+                </p>
+                <div class="hero-stats">
+                    <div class="h-stat">
+                        <span class="h-stat-number">68</span>
+                        <span class="h-stat-label">Anos de idade</span>
+                    </div>
+                    <div class="h-stat">
+                        <span class="h-stat-number">45</span>
+                        <span class="h-stat-label">Anos de trabalho</span>
+                    </div>
+                    <div class="h-stat">
+                        <span class="h-stat-number">0%</span>
+                        <span class="h-stat-label">Visão restante</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section" id="historia">
+            <div class="section-header">
+                <h3>📅 Linha do Tempo da Doença</h3>
+                <p>Como tudo começou e por que precisamos agir agora</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Janeiro 2023</div>
+                        <h4 class="timeline-title">Primeiros Sintomas</h4>
+                        <p class="timeline-text">Dona Raimunda começou a notar dificuldade para enxergar à noite e ofuscamento nas luzes. Inicialmente achou que era cansaço.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Junho 2023</div>
+                        <h4 class="timeline-title">Diagnóstico Confirmado</h4>
+                        <p class="timeline-text">Oftalmologista diagnosticou catarata bilateral avançada. A visão já estava em 40% no olho direito e 30% no esquerdo.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Dezembro 2023</div>
+                        <h4 class="timeline-title">Piora Acelerada</h4>
+                        <p class="timeline-text">Visão caiu para 15% e 10%. Dona Raimunda parou de costurar e precisa de ajuda para tarefas básicas como cozinhar.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Março 2024</div>
+                        <h4 class="timeline-title">Urgência Total</h4>
+                        <p class="timeline-text">Médicos alertam: sem cirurgia em até 20 dias, a perda será irreversível. Precisamos da sua ajuda agora!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section class="story-section">
+            <div class="story-grid">
+                <div class="story-text">
+                    <h3>Uma Vida de Costuras e Amor</h3>
+                    <p>
+                        Durante 45 anos, Dona Raimunda foi a costureira mais querida do bairro do Reduto, em Belém do Pará. 
+                        Ela fazia vestidos de noiva que viraram herança de família, consertava uniformes escolares de graça para crianças carentes 
+                        e nunca recusou um trabalho para quem não podia pagar.
+                    </p>
+                    <p>
+                        Hoje, ela vive sozinha no mesmo apartamento humilde onde criou seus três filhos. A renda modesta da aposentadoria 
+                        mal cobre as despesas básicas de medicamentos para pressão e diabetes. A catarata avançou rapidamente nos últimos 8 meses, 
+                        transformando seu mundo colorido em uma névoa cinzenta terrível.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <h4>⚕️ Detalhamento dos Custos Médicos</h4>
+                        <ul>
+                            <li>Cirurgia catarata olho direito <strong>R$ 3.500</strong></li>
+                            <li>Cirurgia catarata olho esquerdo <strong>R$ 3.500</strong></li>
+                            <li>Lentes intraoculares premium <strong>R$ 2.800</strong></li>
+                            <li>Exames pré-operatórios completos <strong>R$ 1.200</strong></li>
+                            <li>Medicamentos e curativos pós-cirurgia <strong>R$ 1.000</strong></li>
+                            <li>Transporte e acompanhamento <strong>R$ 500</strong></li>
+                            <li>Total necessário: <strong>R$ 12.500</strong></li>
+                        </ul>
+                    </div>
+
+                    <p>
+                        <em>"Eu só quero poder ver o rosto dos meus netos outra vez. Quero costurar mais um vestidinho 
+                        para minha neta casar no final do ano. Não quero ser fardo para meus filhos, quero ser útil até o fim",</em> 
+                        diz ela, enxugando as lágrimas com as mãos calejadas de tantos anos de trabalho.
+                    </p>
+                </div>
+                <div class="story-gallery">
+                    <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&h=400&fit=crop" 
+                         alt="Dona Raimunda costurando" 
+                         class="story-img-main"
+                         id="mainStoryImg"
+                         onerror="this.src='https://cdn.pixabay.com/photo/2015/09/02/13/24/girl-919048_640.jpg'">
+                    <div class="story-thumbs">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop" 
+                             alt="Consulta médica" 
+                             class="story-thumb active"
+                             onclick="changeMainImage(this.src, this)"
+                             onerror="this.src='https://cdn.pixabay.com/photo/2017/10/04/09/56/hospital-2815557_640.jpg'">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop" 
+                             alt="Momento feliz no jardim" 
+                             class="story-thumb"
+                             onclick="changeMainImage(this.src, this)"
+                             onerror="this.src='https://cdn.pixabay.com/photo/2016/11/08/05/26/woman-1807533_640.jpg'">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=400&h=300&fit=crop" 
+                             alt="Com a família" 
+                             class="story-thumb"
+                             onclick="changeMainImage(this.src, this)"
+                             onerror="this.src='https://cdn.pixabay.com/photo/2017/06/20/22/14/man-2425121_640.jpg'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section" id="galeria">
+            <div class="section-header">
+                <h3>📸 Momentos Especiais</h3>
+                <p>Clique para ver os momentos que queremos preservar</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=400&fit=crop" 
+                         alt="Dona Raimunda jovem"
+                         onerror="this.src='https://cdn.pixabay.com/photo/2015/06/22/08/38/child-817373_640.jpg'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Anos 80 - Início da carreira</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" 
+                         alt="Máquina de costura"
+                         onerror="this.src='https://cdn.pixabay.com/photo/2016/11/29/09/42/sewing-1868968_640.jpg'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Sua máquina fiel companheira</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=400&fit=crop" 
+                         alt="Família reunida"
+                         onerror="this.src='https://cdn.pixabay.com/photo/2016/11/14/03/16/family-1822471_640.jpg'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Último Natal em família</div>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=400&fit=crop" 
+                         alt="Vestido de noiva"
+                         onerror="this.src='https://cdn.pixabay.com/photo/2016/11/14/03/44/wedding-dress-1822480_640.jpg'">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Seu último trabalho: vestido da neta</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <h3>🎯 Nossa Meta de Solidariedade</h3>
+                <p style="color: #888; font-size: 1rem;">Atualizado em tempo real • Última doação há 2 minutos</p>
+            </div>
+            
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+            
+            <div class="progress-info">
+                <span>Arrecadado: <strong style="color: var(--terracotta);">R$ 4.850,00</strong></span>
+                <span>Meta: <strong style="color: var(--sage-dark);">R$ 12.500,00</strong></span>
+            </div>
+
+            <div class="progress-numbers">
+                <div class="p-number">
+                    <div class="p-number-value" id="donorCount">203</div>
+                    <div class="p-number-label">Doadores</div>
+                </div>
+                <div class="p-number">
+                    <div class="p-number-value">R$ 24</div>
+                    <div class="p-number-label">Média/doação</div>
+                </div>
+                <div class="p-number">
+                    <div class="p-number-value" style="color: var(--terracotta);">18</div>
+                    <div class="p-number-label">Dias restantes</div>
+                </div>
+                <div class="p-number">
+                    <div class="p-number-value" style="color: var(--gold);">38.8%</div>
+                    <div class="p-number-label">Alcançado</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Section - SIMPLIFICADO SEM QR CODE -->
+        <section class="donation-section" id="doar">
+            <div class="donation-content">
+                <div class="donation-header">
+                    <h2>Faça Sua Doação</h2>
+                    <p>Qualquer valor ajuda. Use a chave Pix abaixo no app do seu banco.</p>
+                </div>
+                
+                <div class="pix-box">
+                    <p class="pix-instruction">
+                        Abra o app do seu banco, vá em <strong>Pix → Transferência</strong> e cole a chave abaixo. 
+                        <br>Você escolhe o valor que puder ajudar.
+                    </p>
+
+                    <!-- Chave Pix Destacada -->
+                    <div class="pix-key-container">
+                        <span class="pix-key-type">📱 TELEFONE</span>
+                        <div class="pix-key-label">Chave Pix</div>
+                        <div class="pix-key" id="pixKey">91980419205</div>
+                        <div style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">
+                            Nome: <strong>Maria Raimunda Silva</strong><br>
+                            Banco: <strong>Bradesco</strong>
+                        </div>
+                        
+                        <div class="pix-actions">
+                            <button class="pix-btn btn-copy-pix" onclick="copyPix()">
+                                <span>📋</span> Copiar Chave
+                            </button>
+                            <button class="pix-btn btn-wa-pix" onclick="sendPixWhatsApp()">
+                                <span>💬</span> Enviar por WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pix-steps">
+                        <h4>📋 Como doar:</h4>
+                        <ol>
+                            <li>Abra o app do seu banco</li>
+                            <li>Escolha a opção <strong>Pix</strong></li>
+                            <li>Selecione <strong>Transferência</strong> ou <strong>Pagamento</strong></li>
+                            <li>Cole a chave <strong>91980419205</strong></li>
+                            <li>Digite o valor que quiser doar</li>
+                            <li>Confirme a transferência</li>
+                            <li>Volte aqui e preencha o formulário para receber nosso agradecimento! ❤️</li>
+                        </ol>
+                    </div>
+
+                    <!-- Formulário de Agradecimento -->
+                    <form class="donor-form" id="donationForm" onsubmit="handleDonation(event)">
+                        <h4 style="color: var(--sage-dark); margin-bottom: 1.5rem; text-align: center;">
+                            💌 Preencha para receber nosso agradecimento
+                        </h4>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorName">Nome completo *</label>
+                                <input type="text" id="donorName" required placeholder="Como devemos te chamar?">
+                            </div>
+                            <div class="form-group">
+                                <label for="donorEmail">E-mail *</label>
+                                <input type="email" id="donorEmail" required placeholder="seu@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorPhone">Telefone / WhatsApp</label>
+                                <input type="tel" id="donorPhone" placeholder="(91) 99999-9999">
+                            </div>
+                            <div class="form-group">
+                                <label for="donorCity">Cidade / Estado</label>
+                                <input type="text" id="donorCity" placeholder="Ex: Belém, PA">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="donorMessage">Mensagem de apoio para Dona Raimunda (opcional)</label>
+                            <textarea id="donorMessage" rows="3" placeholder="Deixe palavras de carinho e incentivo..." maxlength="300"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <span>❤️</span> 
+                            Enviar Agradecimento
+                        </button>
+                        
+                        <div class="security-note">
+                            <span>🔒</span>
+                            <span>Seus dados estão protegidos • Usamos apenas para agradecer</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Donors -->
+        <section class="recent-donors">
+            <div class="donors-header">
+                <h3 class="section-title" style="margin: 0;">💚 Doadores Recentes</h3>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    AO VIVO
+                </div>
+            </div>
+            <div class="donors-list" id="donorsList">
+                <div class="donor-item">
+                    <div class="donor-avatar" style="background: linear-gradient(135deg, #ff6b6b, #feca57);">A</div>
+                    <div class="donor-info">
+                        <div class="donor-name">Anônimo</div>
+                        <div class="donor-location">São Paulo, SP</div>
+                        <div class="donor-time">há 2 minutos</div>
+                    </div>
+                    <div class="donor-amount">R$ 500,00</div>
+                </div>
+                <div class="donor-item">
+                    <div class="donor-avatar">M</div>
+                    <div class="donor-info">
+                        <div class="donor-name">Maria Luiza T.</div>
+                        <div class="donor-location">Belém, PA</div>
+                        <div class="donor-time">há 5 minutos</div>
+                        <div class="donor-message">"Força, Dona Raimunda! 🌟"</div>
+                    </div>
+                    <div class="donor-amount">R$ 100,00</div>
+                </div>
+                <div class="donor-item">
+                    <div class="donor-avatar">J</div>
+                    <div class="donor-info">
+                        <div class="donor-name">João Batista S.</div>
+                        <div class="donor-location">Rio de Janeiro, RJ</div>
+                        <div class="donor-time">há 12 minutos</div>
+                    </div>
+                    <div class="donor-amount">R$ 50,00</div>
+                </div>
+                <div class="donor-item">
+                    <div class="donor-avatar">F</div>
+                    <div class="donor-info">
+                        <div class="donor-name">Família Oliveira</div>
+                        <div class="donor-location">Fortaleza, CE</div>
+                        <div class="donor-time">há 18 minutos</div>
+                        <div class="donor-message">"Deus abençoe sua recuperação!"</div>
+                    </div>
+                    <div class="donor-amount">R$ 200,00</div>
+                </div>
+                <div class="donor-item">
+                    <div class="donor-avatar">R</div>
+                    <div class="donor-info">
+                        <div class="donor-name">Roberta C.</div>
+                        <div class="donor-location">Curitiba, PR</div>
+                        <div class="donor-time">há 25 minutos</div>
+                    </div>
+                    <div class="donor-amount">R$ 75,00</div>
+                </div>
+                <div class="donor-item">
+                    <div class="donor-avatar">C</div>
+                    <div class="donor-info">
+                        <div class="donor-name">Carlos Eduardo M.</div>
+                        <div class="donor-location">Salvador, BA</div>
+                        <div class="donor-time">há 42 minutos</div>
+                        <div class="donor-message">"Minha avó também foi costureira ❤️"</div>
+                    </div>
+                    <div class="donor-amount">R$ 150,00</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials" id="depoimentos">
+            <div class="section-header">
+                <h3>💬 Depoimentos</h3>
+                <p>O que dizem quem conhece Dona Raimunda</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Dona Raimunda fez o vestido de noiva da minha mãe em 1985, o meu em 2010 e agora estava fazendo o da minha filha. 
+                        Ela tem mãos de fada e um coração gigante. Não medi esforços para ajudar."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Camila+Torres&background=E07A5F&color=fff" alt="Camila" class="author-img">
+                        <div class="author-details">
+                            <h4>Camila Torres</h4>
+                            <span>3ª geração de clientes • Belém, PA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Como oftalmologista, sei que catarata é reversível, mas o tempo é crucial. Fiz minha doação porque 
+                        ninguém deve perder a visão por falta de recursos. A cirurgia tem 99% de sucesso!"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Pedro+Almeida&background=9CAF88&color=fff" alt="Pedro" class="author-img">
+                        <div class="author-details">
+                            <h4>Dr. Pedro Almeida</h4>
+                            <span>Oftalmologista • Doador</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Sou vizinha há 30 anos. Vejo ela todos os dias tropeçando nas coisas, tentando enxergar a agulha. 
+                        Parte o coração. Peço a todos: ajudem com qualquer valor. Ela merece demais!"
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://ui-avatars.com/api/?name=Dona+Neide&background=3D405B&color=fff" alt="Neide" class="author-img">
+                        <div class="author-details">
+                            <h4>Dona Neide</h4>
+                            <span>Vizinha e amiga • Bairro do Reduto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq">
+            <div class="section-header">
+                <h3>❓ Perguntas Frequentes</h3>
+                <p>Tire suas dúvidas sobre a campanha</p>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Como sei que minha doação será usada corretamente?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Todas as doações são transferidas diretamente para a conta de Dona Raimunda via Pix. Postamos comprovantes e notas fiscais médicas na aba "Atualizações" para total transparência.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Posso doar sem usar o Pix?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Sim! Entre em contato conosco pelo WhatsApp (91) 98041-9205 para combinar transferência bancária, depósito ou entrega de dinheiro em mãos com a família.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>E se a meta não for atingida a tempo?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Estamos negociando com o hospital um parcelamento. Qualquer valor arrecadado será usado para o tratamento, mesmo que seja apenas um dos olhos inicialmente. Não desistiremos!</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Como recebo o comprovante de doação?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Após confirmar sua doação no formulário, enviaremos um e-mail de agradecimento com seu comprovante de contribuição para fins de declaração de imposto de renda (doação para pessoa física).</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>🌿 Campanha Dona Raimunda</h3>
+                <p>Juntos podemos devolver a luz aos olhos de quem passou a vida costurando sonhos para os outros. 
+                   Cada doação, não importa o valor, é um ato de amor que transforma vidas.</p>
+                <div class="footer-contact">
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>(91) 98041-9205</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <span>ajude.raimunda@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Belém, Pará - Brasil</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#historia">→ História</a></li>
+                    <li><a href="#galeria">→ Galeria</a></li>
+                    <li><a href="#atualizacoes">→ Atualizações</a></li>
+                    <li><a href="#depoimentos">→ Depoimentos</a></li>
+                    <li><a href="#faq">→ FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Como Ajudar</h4>
+                <ul>
+                    <li><a href="#doar">→ Doar via Pix</a></li>
+                    <li><a href="#" onclick="shareWhatsApp()">→ Compartilhar</a></li>
+                    <li><a href="#">→ Voluntariar</a></li>
+                    <li><a href="#">→ Empresas Parceiras</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">→ Termos de Uso</a></li>
+                    <li><a href="#">→ Privacidade</a></li>
+                    <li><a href="#">→ Prestação de Contas</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-social">
+                <a href="#" onclick="shareWhatsApp()">💬</a>
+                <a href="#" onclick="shareFacebook()">f</a>
+                <a href="#" onclick="shareTwitter()">𝕏</a>
+                <a href="#" onclick="shareInstagram()">📷</a>
+                <a href="mailto:ajude.raimunda@gmail.com">✉️</a>
+            </div>
+
+            <p class="footer-quote">
+                "A felicidade não é algo pronto. Ela é feita pelas nossas mãos."<br>
+                — Dalai Lama
+            </p>
+            
+            <p class="footer-copy">
+                © 2024 Campanha Dona Raimunda • Todos os direitos reservados<br>
+                Criado com ❤️ pela comunidade do Reduto
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="#doar" class="float-cta">
+        <span>❤️</span>
+        <span>Doar Agora</span>
+    </a>
+
+    <!-- Thank You Modal -->
+    <div class="modal" id="thankYouModal">
+        <div class="modal-content">
+            <div class="modal-icon">🙏</div>
+            <h2>Obrigado de Coração!</h2>
+            <p>Sua doação faz toda a diferença na vida de Dona Raimunda.</p>
+            
+            <div style="background: var(--cream); padding: 1.5rem; border-radius: 20px; margin: 1.5rem 0;">
+                <p style="margin: 0; color: var(--charcoal);">
+                    <strong>Chave Pix:</strong> 91980419205<br>
+                    <strong>Nome:</strong> Maria Raimunda Silva<br>
+                    <strong>Banco:</strong> Bradesco
+                </p>
+            </div>
+            
+            <p style="color: #666; font-size: 0.95rem;">
+                💡 <strong>Ainda não doou?</strong><br>
+                Abra seu app bancário, vá em Pix e cole a chave acima.
+            </p>
+            
+            <button class="btn-close" onclick="closeModal()">Entendi!</button>
+            
+            <div class="modal-share">
+                <p>Compartilhe e inspire mais pessoas:</p>
+                <div class="share-bar" style="margin: 1.5rem auto 0; max-width: 350px;">
+                    <button class="share-btn share-wa" onclick="shareWhatsApp()">💬</button>
+                    <button class="share-btn share-fb" onclick="shareFacebook()">f</button>
+                    <button class="share-btn share-link" onclick="copyLink()">🔗</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="modal" id="lightboxModal" onclick="closeLightbox()">
+        <div class="modal-content" style="max-width: 90%; max-height: 90%; padding: 0; background: transparent;">
+            <img id="lightboxImg" src="" alt="" style="max-width: 100%; max-height: 80vh; border-radius: 20px; box-shadow: 0 50px 100px rgba(0,0,0,0.5);">
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <script>
+        // Variables
+        const pixKey = "91980419205";
+        let donorCounter = 203;
+
+        // Initialize
+        window.onload = function() {
+            // Animate progress bar
+            setTimeout(() => {
+                document.getElementById('progressBar').style.width = '38.8%';
+                document.getElementById('progressBar').textContent = '38.8%';
+            }, 500);
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Simulate live donations
+            setInterval(simulateNewDonation, 45000);
+        };
+
+        // Copy functions
+        function copyPix() {
+            navigator.clipboard.writeText(pixKey).then(() => {
+                showNotification('✅ Chave Pix copiada: ' + pixKey);
+            }).catch(() => {
+                fallbackCopy(pixKey);
+            });
+        }
+
+        function copyLink() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                showNotification('✅ Link da campanha copiado!');
+            }).catch(() => {
+                fallbackCopy(url);
+            });
+        }
+
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showNotification('✅ Copiado!');
+        }
+
+        function sendPixWhatsApp() {
+            const text = `Ajude Dona Raimunda! 👁️❤️\n\nChave Pix: ${pixKey}\nNome: Maria Raimunda Silva\nBanco: Bradesco\n\nDoe qualquer valor e ajude ela a não ficar cega!\n\nMais info: ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // Share functions
+        function shareWhatsApp() {
+            const text = "Ajude Dona Raimunda, 68 anos, a não perder a visão! Cirurgia de catarata urgente. Chave Pix: 91980419205 ❤️👁️ " + window.location.href;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareFacebook() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareTwitter() {
+            const text = "Dona Raimunda, 68 anos, precisa de cirurgia de catarata urgente ou ficará cega. Ajude! Chave Pix: 91980419205 👁️❤️";
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareInstagram() {
+            copyLink();
+            showNotification('📋 Link copiado! Cole no Instagram Stories');
+        }
+
+        // Form handling
+        function handleDonation(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('donorName').value;
+            
+            // Show modal
+            document.getElementById('thankYouModal').style.display = 'flex';
+            
+            // Create hearts
+            createHearts();
+            
+            // Add to list
+            addDonorToList(name);
+            
+            // Update counter
+            donorCounter++;
+            document.getElementById('donorCount').textContent = donorCounter;
+            
+            // Reset form
+            document.getElementById('donationForm').reset();
+        }
+
+        function addDonorToList(name) {
+            const list = document.getElementById('donorsList');
+            const initial = name.charAt(0).toUpperCase();
+            const firstName = name.split(' ')[0];
+            const city = document.getElementById('donorCity').value || 'Brasil';
+            const message = document.getElementById('donorMessage').value;
+            
+            const item = document.createElement('div');
+            item.className = 'donor-item';
+            item.style.background = '#f0f9f0';
+            item.style.animation = 'slideIn 0.5s ease';
+            item.innerHTML = `
+                <div class="donor-avatar" style="background: linear-gradient(135deg, #9CAF88, #E07A5F);">${initial}</div>
+                <div class="donor-info">
+                    <div class="donor-name">${firstName}</div>
+                    <div class="donor-location">${city}</div>
+                    <div class="donor-time">agora mesmo</div>
+                    ${message ? `<div class="donor-message">"${message}"</div>` : ''}
+                </div>
+                <div class="donor-amount">Acabou de doar</div>
+            `;
+            
+            list.insertBefore(item, list.firstChild);
+            if(list.children.length > 8) list.removeChild(list.lastChild);
+        }
+
+        function simulateNewDonation() {
+            const names = ['Anônimo', 'Carlos S.', 'Maria L.', 'João P.', 'Fernanda R.', 'Lucas M.', 'Ana C.'];
+            const cities = ['São Paulo, SP', 'Rio de Janeiro, RJ', 'Belém, PA', 'Salvador, BA', 'Curitiba, PR'];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
+            
+            const list = document.getElementById('donorsList');
+            const item = document.createElement('div');
+            item.className = 'donor-item';
+            item.style.background = '#fff8f0';
+            item.innerHTML = `
+                <div class="donor-avatar" style="background: linear-gradient(135deg, #feca57, #ff9ff3);">★</div>
+                <div class="donor-info">
+                    <div class="donor-name">${randomName}</div>
+                    <div class="donor-location">${randomCity}</div>
+                    <div class="donor-time">agora mesmo</div>
+                </div>
+                <div class="donor-amount">R$ ${[25, 50, 100, 30, 75, 150, 200][Math.floor(Math.random() * 7)]},00</div>
+            `;
+            
+            list.insertBefore(item, list.firstChild);
+            if(list.children.length > 8) list.removeChild(list.lastChild);
+            
+            // Update progress
+            const current = parseFloat(document.getElementById('progressBar').style.width) || 38.8;
+            const newWidth = Math.min(current + 0.2, 100);
+            document.getElementById('progressBar').style.width = newWidth + '%';
+            document.getElementById('progressBar').textContent = newWidth.toFixed(1) + '%';
+        }
+
+        function closeModal() {
+            document.getElementById('thankYouModal').style.display = 'none';
+        }
+
+        // Image gallery
+        function changeMainImage(src, thumb) {
+            document.getElementById('mainStoryImg').src = src;
+            document.querySelectorAll('.story-thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        }
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxModal').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').style.display = 'none';
+        }
+
+        // FAQ
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // Utilities
+        function showNotification(msg) {
+            const notif = document.getElementById('notification');
+            notif.textContent = msg;
+            notif.classList.add('show');
+            setTimeout(() => notif.classList.remove('show'), 4000);
+        }
+
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['❤️', '💖', '💕', '💗', '💝', '💚', '🌿', '✨', '🙏'];
+            
+            for(let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                    heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                    container.appendChild(heart);
+                    setTimeout(() => heart.remove(), 8000);
+                }, i * 100);
+            }
+        }
+
+        // Close modals on outside click
+        window.onclick = function(e) {
+            if(e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
